@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>মিনহাজুল উলুম আল ইসলামিয়া মাদরাসা</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; padding:0; background:#ffffff; color:#000; }
+    header { background:#0b4f2e; color:white; padding:15px; text-align:center; }
+    nav { background:#085f33; padding:10px; }
+    nav a { color:white; margin:0 10px; text-decoration:none; font-weight:bold; }
+    .date-bar { background:#063a22; color:white; padding:8px; text-align:center; }
+    .hero { background:#cfe8d9; padding:50px; text-align:center; }
+    .container { padding:20px; }
+    footer { background:#063a22; color:white; padding:20px; text-align:center; margin-top:40px; }
+    .sidebar { width:220px; background:#0b4f2e; height:100vh; position:fixed; top:0; left:0; padding-top:60px; color:white; }
+    .sidebar button { width:100%; padding:10px; margin-bottom:5px; background:#085f33; color:white; border:none; cursor:pointer; text-align:left; }
+    .content { margin-left:230px; padding:20px; }
+    input, textarea { margin:5px 0; }
+  </style>
+</head>
+<body>
+
+<div class="date-bar">
+  বাংলা: <span id="bnDate"></span> | English: <span id="engDate"></span> | العربية: <span id="arDate"></span>
+</div>
+
+<header>
+  <h1>মিনহাজুল উলুম আল ইসলামিয়া মাদরাসা</h1>
+  <p>ঠিকানা: বাড়ি#২০২, বোটঘাট, নূরেরচালা, ভাটারা, ঢাকা। | ফোন: ০১৭৫৭-১০০৪৫১</p>
+</header>
+
+<nav>
+  <a href="#">হোম</a>
+  <a href="#">পরিচিতি</a>
+  <a href="#">শিক্ষকমণ্ডলী</a>
+  <a href="#">ছাত্র তালিকা</a>
+  <a href="#">নোটিশ</a>
+  <a href="#">গ্যালারি</a>
+  <a href="#">যোগাযোগ</a>
+  <a href="#" onclick="showLogin()">লগইন</a>
+</nav>
+
+<div class="hero">
+  <h2>ইসলামিক মানসম্পন্ন মাদরাসা ম্যানেজমেন্ট সিস্টেম</h2>
+  <p>এই সাইটটি প্রশাসনিক সব কাজ পরিচালনা করার জন্য প্রস্তুত।</p>
+</div>
+
+<div class="container">
+  <h2>Welcome</h2>
+  <p>This is a functional Madrasa Management Website template. You can extend it with backend, dashboard, login authentication, student management, teacher management, results, notices, finance, gallery and more.</p>
+</div>
+
+<!-- Admin Login -->
+<div id="adminLogin" style="display:none; padding:40px; text-align:center;">
+  <h2>Admin Login</h2>
+  <input type="text" id="username" placeholder="Username" style="padding:10px; width:200px;"><br><br>
+  <input type="password" id="password" placeholder="Password" style="padding:10px; width:200px;"><br><br>
+  <button onclick="adminLogin()" style="padding:10px 20px; background:#085f33; color:white; border:none;">Login</button>
+  <p id="loginMsg" style="color:red; margin-top:10px;"></p>
+</div>
+
+<!-- Admin Dashboard -->
+<div id="dashboard" style="display:none;">
+  <div class="sidebar">
+    <button onclick="showTeachers()">👨‍🏫 Teachers</button>
+    <button onclick="showStudents()">👨‍🎓 Students</button>
+    <button onclick="showNotices()">📢 Notices</button>
+    <button onclick="showResults()">🧾 Results</button>
+    <button onclick="showFinance()">💰 Finance</button>
+    <button onclick="showRoutine()">📅 Routine</button>
+  </div>
+  <div class="content">
+    <!-- Teachers Panel -->
+    <div id="teachersPanel" style="display:none;"><h2>Teachers Management</h2><input id="tName" placeholder="Name"><input id="tSubject" placeholder="Subject"><input id="tPhone" placeholder="Phone"><button onclick="addTeacher()">Add</button><table id="teachersTable" border="1"><tr><th>Name</th><th>Subject</th><th>Phone</th></tr></table></div>
+    <!-- Students Panel -->
+    <div id="studentsPanel" style="display:none;"><h2>Students Management</h2><input id="sName" placeholder="Name"><input id="sClass" placeholder="Class"><input id="sPhone" placeholder="Phone"><button onclick="addStudent()">Add</button><table id="studentsTable" border="1"><tr><th>Name</th><th>Class</th><th>Phone</th></tr></table></div>
+    <!-- Notices Panel -->
+    <div id="noticesPanel" style="display:none;"><h2>Notice Board</h2><textarea id="noticeText" placeholder="Write Notice..."></textarea><button onclick="addNotice()">Add</button><ul id="noticeList"></ul></div>
+    <!-- Results Panel -->
+    <div id="resultsPanel" style="display:none;"><h2>Result Management</h2><input id="rName" placeholder="Student Name"><input id="rSubject" placeholder="Subject"><input id="rMarks" placeholder="Marks"><button onclick="addResult()">Add</button><table id="resultsTable" border="1"><tr><th>Name</th><th>Subject</th><th>Marks</th></tr></table></div>
+    <!-- Finance Panel -->
+    <div id="financePanel" style="display:none;"><h2>Finance Management</h2><h3>Add Income</h3><input id="incTitle" placeholder="Title"><input id="incAmount" placeholder="Amount"><button onclick="addIncome()">Add</button><h3>Add Expense</h3><input id="expTitle" placeholder="Title"><input id="expAmount" placeholder="Amount"><button onclick="addExpense()">Add</button><h3>Summary</h3><p id="financeSummary"></p></div>
+    <!-- Routine Panel -->
+    <div id="routinePanel" style="display:none;"><h2>Routine Management</h2><textarea id="routineText" placeholder="Write routine..."></textarea><button onclick="saveRoutine()">Save</button><p id="routineView"></p></div>
+  </div>
+</div>
+
+<footer>© মিনহাজুল উলুম আল ইসলামিয়া মাদরাসা</footer>
+
+<script>
+function updateDates(){
+  const engDate = new Date();
+  document.getElementById("engDate").innerText = engDate.toDateString();
+  const monthsBn = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+  const daysBn = ["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
+  document.getElementById("bnDate").innerText = daysBn[engDate.getDay()] + ", " + engDate.getDate() + " " + monthsBn[engDate.getMonth()] + " " + engDate.getFullYear();
+  const hijri = new Intl.DateTimeFormat('ar-TN-u-ca-islamic',{day:'numeric', month:'long', year:'numeric'}).format(engDate);
+  document.getElementById("arDate").innerText = hijri;
+}
+window.onload = updateDates;
+
+function showLogin(){ adminLoginDiv.style.display='block';}
+function adminLogin(){
+  const u=document.getElementById('username').value;
+  const p=document.getElementById('password').value;
+  if(u==='minhaj' && p==='minhaj123'){
+    adminLogin.style.display='none';
+    dashboard.style.display='block';
+  } else { document.getElementById('loginMsg').innerText='Wrong username or password!'; }
+}
+
+let teachers=[], students=[], notices=[], results=[];
+let income=0, expense=0, routine="";
+function hideAll(){['teachersPanel','studentsPanel','noticesPanel','resultsPanel','financePanel','routinePanel'].forEach(id=>document.getElementById(id).style.display='none');}
+function showTeachers(){hideAll(); teachersPanel.style.display='block';}
+function showStudents(){hideAll(); studentsPanel.style.display='block';}
+function showNotices(){hideAll(); noticesPanel.style.display='block';}
+function showResults(){hideAll(); resultsPanel.style.display='block';}
+function showFinance(){hideAll(); financePanel.style.display='block';}
+function showRoutine(){hideAll(); routinePanel.style.display='block';}
+
+function addTeacher(){teachers.push({n:tName.value,s:tSubject.value,p:tPhone.value}); renderTeachers();}
+function renderTeachers(){teachersTable.innerHTML='<tr><th>Name</th><th>Subject</th><th>Phone</th></tr>'+teachers.map(t=>`<tr><td>${t.n}</td><td>${t.s}</td><td>${t.p}</td></tr>`).join('');}
+function addStudent(){students.push({n:sName.value,c:sClass.value,p:sPhone.value}); renderStudents();}
+function renderStudents(){studentsTable.innerHTML='<tr><th>Name</th><th>Class</th><th>Phone</th></tr>'+students.map(s=>`<tr><td>${s.n}</td><td>${s.c}</td><td>${s.p}</td></tr>`).join('');}
+function addNotice(){notices.push(noticeText.value); renderNotices();}
+function renderNotices(){noticeList.innerHTML=notices.map(n=>`<li>${n}</li>`).join('');}
+function addResult(){results.push({n:rName.value,s:rSubject.value,m:rMarks.value}); renderResults();}
+function renderResults(){resultsTable.innerHTML='<tr><th>Name</th><th>Subject</th><th>Marks</th></tr>'+results.map(r=>`<tr><td>${r.n}</td><td>${r.s}</td><td>${r.m}</td></tr>`).join('');}
+function addIncome(){income+=parseInt(incAmount.value); updateFinance();}
+function addExpense(){expense+=parseInt(expAmount.value); updateFinance();}
+function updateFinance(){financeSummary.innerText=`Total Income: ${income} | Total Expense: ${expense} | Balance: ${income-expense}`;}
+function saveRoutine(){routine=routineText.value; routineView.innerText=routine;}
+</script>
+
+</body>
+</html>
